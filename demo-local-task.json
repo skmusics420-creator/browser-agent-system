@@ -1,0 +1,2 @@
+{"name": "Demo (local): read the panel page", "goal": "Verify engine end-to-end on this machine",
+ "steps": [{"action":"goto","url":"http://127.0.0.1:8000/"},{"action":"wait","ms":800},{"action":"extract"},{"action":"screenshot","name":"panel.png"}]}

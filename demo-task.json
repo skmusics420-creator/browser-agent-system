@@ -1,0 +1,1 @@
+{"goal":"Prove the engine works: open the site, read it, screenshot it","name":"Demo: read ipoolgo.website","steps":[{"action":"goto","url":"https://ipoolgo.website"},{"action":"wait","ms":2000},{"action":"extract"},{"action":"screenshot","name":"home.png"}]}
