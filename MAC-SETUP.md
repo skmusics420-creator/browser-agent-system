@@ -14,12 +14,15 @@ Command Line Tools — accept, wait for it to finish, then run the lines again.
 (No GitHub password is needed: the project is public.)
 
 ## 2. One-time install
+
+(macOS 11 Big Sur: the version is pinned to 1.58.1 on purpose — newer
+Playwright dropped Big Sur. Do not upgrade it.)
 Paste these three lines, one block at a time, and wait for each to finish:
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install playwright
-.venv/bin/playwright install chromium
+.venv/bin/pip install "playwright==1.58.1"
+.venv/bin/playwright install --only-shell chromium
 ```
 
 If `python3` is not found: install Python free from https://www.python.org/downloads/
