@@ -22,15 +22,16 @@ git push -u origin main
 ARM VM (VM.Standard.A1.Flex), Ubuntu 24.04. Then:
 
 ```bash
-sudo apt update && sudo apt install -y python3-venv git
+sudo apt update && sudo apt install -y python3-venv git google-chrome-stable
 git clone https://github.com/<you>/browser-agent-system.git
 cd browser-agent-system
 python3 -m venv .venv
-.venv/bin/pip install playwright
-.venv/bin/playwright install --with-deps chromium
 cp .env.example .env   # add MODEL_API_KEY if you want AI goals
 ./start.sh
 ```
+
+No other install is needed: the engine drives the installed Chrome
+over the DevTools Protocol and uses only the Python standard library.
 
 Open port 8000 in the Oracle security list — or better, put the panel
 behind a reverse proxy with a password (below).

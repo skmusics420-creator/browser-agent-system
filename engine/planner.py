@@ -14,7 +14,7 @@ import json
 import os
 import urllib.request
 
-SYSTEM = """You convert a browsing goal into steps for a Playwright engine.
+SYSTEM = """You convert a browsing goal into steps for a browser engine.
 Reply with ONLY a JSON array of steps. Allowed actions:
 goto{url}, click{selector|text}, type{selector,text}, press{key},
 wait{ms|selector}, scroll{pixels}, screenshot{name}, extract{selector?}.

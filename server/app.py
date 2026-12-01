@@ -127,7 +127,7 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == "/api/status":
             return self._json(
                 {
-                    "engine": "playwright/chromium",
+                    "engine": "chrome-cdp (installed Chrome)",
                     "planner": planner.planner_enabled(),
                     "running": sorted(_running),
                 }

@@ -1,1 +1,5 @@
-playwright==1.58.1
+# No third-party packages needed.
+# The browser engine drives the Google Chrome already installed on this
+# machine over the Chrome DevTools Protocol, using only the Python
+# standard library. (Playwright was removed on purpose: its downloaded
+# Chromium builds refuse to run on older systems such as macOS 11.)
