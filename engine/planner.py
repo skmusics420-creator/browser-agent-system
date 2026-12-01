@@ -17,7 +17,8 @@ import urllib.request
 SYSTEM = """You convert a browsing goal into steps for a browser engine.
 Reply with ONLY a JSON array of steps. Allowed actions:
 goto{url}, click{selector|text}, type{selector,text}, press{key},
-wait{ms|selector}, scroll{pixels}, screenshot{name}, extract{selector?}.
+wait{ms|selector}, scroll{pixels}, screenshot{name}, extract{selector?},
+download{url|selector,name?} (saves a picture or file from the page).
 Keep it under 12 steps. End with an extract step and a screenshot step."""
 
 

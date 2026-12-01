@@ -50,14 +50,20 @@ touches your everyday Chrome profile, and it works even while your
 own Chrome is open. Sites will ask for fresh logins inside the
 agent's profile the first time — that is normal.
 
-## 4. (Optional) Plain-English jobs
-Without this, the panel works in visit-and-read mode (fixed step lists).
-To give it jobs in your own words ("go to this site and check…"), it needs
-YOUR OWN AI key:
+## 4. Give it a brain (plain-English jobs) — 2 minutes, free
+Without this, the panel works in visit-and-read mode (it opens the
+page, reads it, screenshots it). To give it jobs in your own words
+("go to this site and save the main picture…"), plug in a free AI key
+from Google — it must be **your own key, in your name**:
 
-1. Copy the example settings: `cp .env.example .env`
-2. Open `.env` in TextEdit and put your key after `MODEL_API_KEY=`
-   (any OpenAI-compatible provider works; the example is set for OpenAI).
+1. On the Mac, go to **https://aistudio.google.com** and sign in
+2. Click **Get API key** → **Create API key** → copy the key
+3. In this folder, copy the example settings: `cp .env.example .env`
+4. Open `.env` in TextEdit and paste the key after `MODEL_API_KEY=`
+5. Restart: Ctrl+C in the Terminal window, then `./start.sh` again
+
+The panel's top bar will say **"AI brain: ON"**. The free tier is
+enough for everyday jobs; no card is needed.
 
 Also set a `PANEL_PASSWORD` in `.env` before ever sharing the panel
 beyond this Mac.

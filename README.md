@@ -5,7 +5,14 @@ uses — that you own and can host anywhere.
 
 Give it a website and a job in the control panel. It opens the Google
 Chrome already installed on the machine, carries out the steps, and
-reports back with page text and screenshots.
+reports back with page text, screenshots and downloaded files.
+
+**v3:** the panel is now a clean chat-style page (ask at the top,
+results as cards), the engine can **download pictures and files**
+from pages, and the AI "brain" socket is pre-set for a **free Google
+Gemini key** (2 minutes to create, in your name — see `MAC-SETUP.md`).
+With the key, you type jobs in plain words; without it, the agent
+visits, reads and screenshots.
 
 ## How the browser works (v2)
 
@@ -27,7 +34,7 @@ fresh logins inside the agent's profile, which is expected.
 
 | Part | File | What it does |
 |---|---|---|
-| Browser engine | `engine/agent.py` | Drives the installed Chrome (CDP, stdlib only). Runs step lists: goto, click, type, press, wait, scroll, screenshot, extract, reload, back. Writes `runs/<id>/log.json` + screenshots. |
+| Browser engine | `engine/agent.py` | Drives the installed Chrome (CDP, stdlib only). Runs step lists: goto, click, type, press, wait, scroll, screenshot, download, extract, reload, back. Writes `runs/<id>/log.json` + screenshots + downloads. |
 | AI planner | `engine/planner.py` | Optional. Turns a plain-English goal into engine steps using any OpenAI-compatible model API. Needs your own `MODEL_API_KEY` (see `.env.example`). Without a key, the panel runs in visit-and-read mode. |
 | Control panel | `server/app.py` + `server/static/index.html` | Web UI + API on port 8000. Start runs, watch status, view extracted text and screenshots. Standard library only. |
 | Runs | `runs/` | One folder per run: `log.json`, screenshots. |
@@ -56,7 +63,11 @@ On a Mac, see `MAC-SETUP.md` for the exact paste-in steps.
 - v1 (Playwright) engine test passed 2026-11-23.
 - v2 (CDP) engine test passed 2026-12-01: full step set — goto, type,
   click, press, scroll, extract, screenshot, back — against a local
-  test page, driven through the installed-Chrome CDP path.
+  test page, driven through the installed-Chrome CDP path, and
+  confirmed working on the owner's Mac the same day.
+- v3 test passed 2026-12-01: download step (by element and by direct
+  URL) saved byte-exact PNGs; new chat-style panel served a run
+  end-to-end (status done, extract + screenshot over the panel API).
 - Note: on the build machine, external websites were unreachable from
   the browser because that sandbox forces traffic through a restricted
   egress proxy. On a normal machine (your Mac, Oracle, Hetzner) there

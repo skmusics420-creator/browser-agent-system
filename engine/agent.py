@@ -17,6 +17,7 @@ A task is a list of steps (JSON). Each step is a dict with an "action":
   wait        {ms} or {selector}
   scroll      {pixels}                   default 600
   screenshot  {name}                     saved into the run folder
+  download    {url} or {selector, name?} saves a picture/file into the run folder
   extract     {selector?}                captures title, url, visible text
   reload      {}
   back        {}
@@ -500,6 +501,41 @@ def _step(cdp, step, run_dir, log):
         r = cdp.call("Page.captureScreenshot", {"format": "png", "fromSurface": True}, timeout=30)
         (run_dir / name).write_bytes(base64.b64decode(r["data"]))
         entry["screenshot"] = name
+    elif action == "download":
+        if step.get("selector"):
+            src = cdp.evaluate(
+                "(() => { const el = document.querySelector(%s); if (!el) return null;"
+                " return el.currentSrc || el.src || el.href || null; })()"
+                % json.dumps(step["selector"])
+            )
+            if not src:
+                raise RuntimeError(f"no downloadable file at selector: {step['selector']}")
+        else:
+            src = step["url"]
+        data = cdp.evaluate(
+            "(async () => { const resp = await fetch(%s);"
+            " if (!resp.ok) throw new Error('HTTP ' + resp.status);"
+            " const buf = await resp.arrayBuffer(); const bytes = new Uint8Array(buf);"
+            " let bin = ''; const CH = 0x8000;"
+            " for (let i = 0; i < bytes.length; i += CH)"
+            "   bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));"
+            " return {b64: btoa(bin), type: resp.headers.get('content-type') || ''}; })()"
+            % json.dumps(src),
+            timeout=60,
+        )
+        raw = base64.b64decode(data["b64"])
+        name = step.get("name")
+        if not name:
+            name = Path(urlparse(src).path).name or "download"
+            if "." not in name:
+                ext = {"image/png": ".png", "image/jpeg": ".jpg", "image/gif": ".gif",
+                       "image/webp": ".webp", "application/pdf": ".pdf"}.get(data.get("type", ""), ".bin")
+                name += ext
+        name = Path(name).name  # never let a step write outside the run folder
+        (run_dir / name).write_bytes(raw)
+        entry["download"] = name
+        entry["bytes"] = len(raw)
+        entry["source"] = src
     elif action == "extract":
         data = {
             "title": cdp.evaluate("document.title"),

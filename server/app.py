@@ -161,8 +161,15 @@ class Handler(BaseHTTPRequestHandler):
             parts = u.path.strip("/").split("/")
             if len(parts) == 3:
                 f = RUNS / parts[1] / parts[2]
-                if f.exists() and f.suffix == ".png":
-                    return self._file(f, "image/png")
+                ctypes = {
+                    ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+                    ".gif": "image/gif", ".webp": "image/webp", ".svg": "image/svg+xml",
+                    ".pdf": "application/pdf", ".txt": "text/plain; charset=utf-8",
+                    ".json": "application/json", ".mp4": "video/mp4",
+                    ".zip": "application/zip",
+                }
+                if f.exists() and f.suffix.lower() in ctypes:
+                    return self._file(f, ctypes[f.suffix.lower()])
             return self._json({"error": "not found"}, 404)
         return self._json({"error": "not found"}, 404)
 
