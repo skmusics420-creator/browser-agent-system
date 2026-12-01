@@ -5,3 +5,5 @@ runs/*
 chrome-profile/
 .env
 *.pyc
+.brain.pid
+brain.log

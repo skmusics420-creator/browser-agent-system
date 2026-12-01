@@ -50,20 +50,42 @@ touches your everyday Chrome profile, and it works even while your
 own Chrome is open. Sites will ask for fresh logins inside the
 agent's profile the first time — that is normal.
 
-## 4. Give it a brain (plain-English jobs) — 2 minutes, free
-Without this, the panel works in visit-and-read mode (it opens the
-page, reads it, screenshots it). To give it jobs in your own words
-("go to this site and save the main picture…"), plug in a free AI key
-from Google — it must be **your own key, in your name**:
+## 4. Give it a brain — the local one (no account, no key, no limits)
+Without a brain, the panel works in visit-and-read mode (it opens the
+page, reads it, screenshots it). The brain is what understands jobs in
+your own words ("go to this site and save the main picture…").
 
-1. On the Mac, go to **https://aistudio.google.com** and sign in
-2. Click **Get API key** → **Create API key** → copy the key
-3. In this folder, copy the example settings: `cp .env.example .env`
-4. Open `.env` in TextEdit and paste the key after `MODEL_API_KEY=`
-5. Restart: Ctrl+C in the Terminal window, then `./start.sh` again
+The recommended brain is **an open-source model that runs on this Mac
+itself** — free forever, no signup, no daily cap, works offline, and
+your words never leave the machine. One-time setup, in Terminal
+(where you see `(base)` at the prompt):
 
-The panel's top bar will say **"AI brain: ON"**. The free tier is
-enough for everyday jobs; no card is needed.
+```bash
+./setup-brain.sh
+cp .env.example .env
+```
+
+Then, whenever you want the agent, start the brain first and the
+panel second:
+
+```bash
+./brain.sh
+./start.sh
+```
+
+The first `./brain.sh` downloads the model (about 2 GB, one time).
+The panel's top bar will say **"AI brain: ON"**. Stop the brain with
+`./brain.sh stop`.
+
+Honest trade-off: a brain on your own Mac thinks **slower** than
+Google's computers — a job can take a minute to plan. That is the
+price of free, private and unlimited.
+
+## 5. (Alternative) A cloud brain — Google Gemini
+Faster and smarter, but it is a free *tier* with daily limits, and the
+key must be **your own**: create it at https://aistudio.google.com
+(**Get API key** → **Create API key**), then in `.env` follow the
+"OPTION B" lines. Any other OpenAI-compatible provider works too.
 
 Also set a `PANEL_PASSWORD` in `.env` before ever sharing the panel
 beyond this Mac.

@@ -7,12 +7,17 @@ Give it a website and a job in the control panel. It opens the Google
 Chrome already installed on the machine, carries out the steps, and
 reports back with page text, screenshots and downloaded files.
 
-**v3:** the panel is now a clean chat-style page (ask at the top,
+**v4:** the brain can now be **fully local and open-source** —
+llama.cpp + a Qwen model running on the same machine
+(`./setup-brain.sh`, `./brain.sh`): no account, no API key, no daily
+limits, works offline. A cloud key (e.g. free-tier Gemini) remains an
+option for speed. See `MAC-SETUP.md`.
+
+**v3:** the panel is a clean chat-style page (ask at the top,
 results as cards), the engine can **download pictures and files**
-from pages, and the AI "brain" socket is pre-set for a **free Google
-Gemini key** (2 minutes to create, in your name — see `MAC-SETUP.md`).
-With the key, you type jobs in plain words; without it, the agent
-visits, reads and screenshots.
+from pages, and the AI "brain" socket accepts any
+OpenAI-compatible endpoint. With a brain connected, you type jobs in
+plain words; without one, the agent visits, reads and screenshots.
 
 ## How the browser works (v2)
 
